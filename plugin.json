@@ -1,0 +1,152 @@
+{
+  "id": "cartouche",
+  "name": "Cartouche",
+  "version": "0.4.0",
+  "description": "Cartouche de mise en plan : échelle, unités, projection, auteur, date, page, titre ; français ou anglais ; en bas à droite.",
+  "capabilities": [
+    "commands@0.2",
+    "forms@0.1"
+  ],
+  "runtime": {
+    "module": "cartouche.wasm",
+    "commands": [
+      "drawing.list",
+      "drawing.open",
+      "drawing.inspect",
+      "drawing.set",
+      "drawing.sheet.set"
+    ],
+    "entries": [
+      {
+        "name": "open",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "x-solidcraft-dialog": false
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Cartouche"
+          }
+        ]
+      },
+      {
+        "name": "insert",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-preview": false,
+          "x-solidcraft-submit-label": "Insérer le cartouche",
+          "properties": {
+            "title": {
+              "type": "string",
+              "title": "Titre du plan (vide = nom de la mise en plan)",
+              "default": "",
+              "x-solidcraft-section": "Contenu du cartouche"
+            },
+            "author": {
+              "type": "string",
+              "title": "Nom du créateur du plan",
+              "default": ""
+            },
+            "date": {
+              "type": "string",
+              "title": "Date de création (JJ/MM/AAAA, à saisir)",
+              "default": ""
+            },
+            "version": {
+              "type": "string",
+              "title": "Version (ex. A, 1.0)",
+              "default": ""
+            },
+            "language": {
+              "type": "string",
+              "title": "Langue du cartouche",
+              "default": "fr",
+              "oneOf": [
+                {
+                  "const": "fr",
+                  "title": "Français"
+                },
+                {
+                  "const": "en",
+                  "title": "English"
+                }
+              ]
+            },
+            "units": {
+              "type": "string",
+              "title": "Dimensions en",
+              "default": "mm",
+              "oneOf": [
+                {
+                  "const": "mm",
+                  "title": "mm"
+                },
+                {
+                  "const": "cm",
+                  "title": "cm"
+                },
+                {
+                  "const": "m",
+                  "title": "m"
+                },
+                {
+                  "const": "in",
+                  "title": "in (pouces)"
+                }
+              ]
+            },
+            "projection": {
+              "type": "string",
+              "title": "Projection (symbole)",
+              "default": "keep",
+              "oneOf": [
+                {
+                  "const": "keep",
+                  "title": "Garder celle de la mise en plan"
+                },
+                {
+                  "const": "first",
+                  "title": "Premier dièdre (européenne)"
+                },
+                {
+                  "const": "third",
+                  "title": "Troisième dièdre (américaine)"
+                }
+              ]
+            },
+            "all_pages": {
+              "type": "boolean",
+              "title": "Toutes les pages",
+              "default": true,
+              "x-solidcraft-section": "Emplacement"
+            },
+            "page": {
+              "type": "integer",
+              "title": "Page n° (si « Toutes les pages » est décoché)",
+              "default": 1,
+              "minimum": 1
+            },
+            "drawing": {
+              "type": "string",
+              "title": "Mise en plan (vide = celle ouverte)",
+              "default": ""
+            }
+          }
+        }
+      }
+    ],
+    "limits": {
+      "fuel": 2000000000,
+      "memory_mib": 32,
+      "deadline_ms": 20000,
+      "host_calls": 256
+    }
+  }
+}
