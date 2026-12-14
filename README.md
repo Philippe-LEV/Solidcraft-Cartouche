@@ -34,7 +34,6 @@ Cartouche de mise en plan : échelle, unités, projection, auteur, date, page, t
 
 - **Toutes les pages** : insère le cartouche sur l'ensemble des feuilles (activé par défaut).
 - **Page n°** : numéro de la feuille ciblée si *Toutes les pages* est décoché (`1` par défaut).
-- **Mise en plan** : nom de la mise en plan cible (vide = celle actuellement ouverte).
 
 ## Licence
 
