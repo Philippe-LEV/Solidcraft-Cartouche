@@ -1,7 +1,7 @@
 {
   "id": "cartouche",
   "name": "Cartouche",
-  "version": "0.4.0",
+  "version": "0.7.0",
   "description": "Cartouche de mise en plan : échelle, unités, projection, auteur, date, page, titre ; français ou anglais ; en bas à droite.",
   "capabilities": [
     "commands@0.2",
@@ -23,7 +23,8 @@
         "input_schema": {
           "type": "object",
           "properties": {},
-          "x-solidcraft-dialog": false
+          "x-solidcraft-dialog": false,
+          "x-solidcraft-icon": "icons/cartouche.svg"
         },
         "slots": [
           {
@@ -62,6 +63,35 @@
             "version": {
               "type": "string",
               "title": "Version (ex. A, 1.0)",
+              "default": ""
+            },
+            "designation_label": {
+              "type": "string",
+              "title": "Nommer la page",
+              "default": "empty",
+              "oneOf": [
+                {
+                  "const": "assembly",
+                  "title": "Ensemble"
+                },
+                {
+                  "const": "sub_assembly",
+                  "title": "Sous-ensemble"
+                },
+                {
+                  "const": "part",
+                  "title": "Pièce(s)"
+                },
+                {
+                  "const": "empty",
+                  "title": "Laisser vide"
+                }
+              ],
+              "x-solidcraft-section": "Contenu de la page"
+            },
+            "designation": {
+              "type": "string",
+              "title": "Nom sur la page (vide = garder le nom déjà posé)",
               "default": ""
             },
             "language": {
@@ -138,7 +168,8 @@
               "title": "Mise en plan (vide = celle ouverte)",
               "default": ""
             }
-          }
+          },
+          "x-solidcraft-icon": "icons/cartouche.svg"
         }
       }
     ],

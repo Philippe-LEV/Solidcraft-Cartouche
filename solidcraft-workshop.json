@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "cartouche",
+  "name": "Cartouche",
+  "kind": "plugin",
+  "version": "0.7.0",
+  "licence": "MIT",
+  "min_app_version": "0.53.0",
+  "summary": "Création et insertion de cartouche personnalisé pour les mises en plan SolidCraft.",
+  "description": "README.md",
+  "category": "drawings",
+  "tags": [
+    "cartouche",
+    "title-block",
+    "drawing",
+    "mise-en-plan",
+    "woodwork",
+    "woodworking"
+  ],
+  "permissions": [
+    "commands:drawing",
+    "commands:inspect",
+    "commands:model"
+  ],
+  "files": [
+    {
+      "asset": "cartouche.zip",
+      "role": "package"
+    },
+    {
+      "path": "preview.png",
+      "role": "image"
+    }
+  ]
+}
