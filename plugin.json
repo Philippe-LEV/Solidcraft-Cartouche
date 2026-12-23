@@ -1,7 +1,7 @@
 {
   "id": "cartouche",
   "name": "Cartouche",
-  "version": "0.11.1",
+  "version": "0.15.0",
   "description": "Cartouche de mise en plan : échelle, unités, projection, auteur, date, page, titre ; français ou anglais ; en bas à droite.",
   "capabilities": [
     "commands@0.2",
@@ -47,23 +47,23 @@
           "properties": {
             "title": {
               "type": "string",
-              "title": "Titre du plan (vide = nom de la mise en plan)",
+              "title": "Titre du plan (vide = garder, - = effacer)",
               "default": "",
               "x-solidcraft-section": "Contenu du cartouche"
             },
             "author": {
               "type": "string",
-              "title": "Nom du créateur du plan",
+              "title": "Créateur (vide = garder, - = effacer)",
               "default": ""
             },
             "date": {
               "type": "string",
-              "title": "Date de création (JJ/MM/AAAA, à saisir)",
+              "title": "Date JJ/MM/AAAA (vide = garder, - = effacer)",
               "default": ""
             },
             "version": {
               "type": "string",
-              "title": "Version (ex. A, 1.0)",
+              "title": "Version (vide = garder, - = effacer)",
               "default": ""
             },
             "designation_label": {
@@ -89,7 +89,7 @@
                 },
                 {
                   "const": "empty",
-                  "title": "Laisser vide"
+                  "title": "Garder l’existant"
                 }
               ],
               "x-solidcraft-section": "Contenu de la page"
@@ -153,6 +153,29 @@
                 {
                   "const": "third",
                   "title": "Troisième dièdre (américaine)"
+                }
+              ]
+            },
+            "size": {
+              "type": "string",
+              "title": "Format du cartouche",
+              "default": "auto",
+              "oneOf": [
+                {
+                  "const": "auto",
+                  "title": "Automatique (selon la feuille)"
+                },
+                {
+                  "const": "standard",
+                  "title": "Standard (180 × 42 mm)"
+                },
+                {
+                  "const": "a4",
+                  "title": "Compact A4 (130 × 30 mm)"
+                },
+                {
+                  "const": "mini",
+                  "title": "Mini (88 × 21 mm)"
                 }
               ]
             },
