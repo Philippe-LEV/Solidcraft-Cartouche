@@ -1,7 +1,7 @@
 {
   "id": "cartouche",
   "name": "Cartouche",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "description": "Cartouche de mise en plan : échelle, unités, projection, auteur, date, page, titre ; français ou anglais ; en bas à droite.",
   "capabilities": [
     "commands@0.2",
@@ -19,7 +19,7 @@
     ],
     "entries": [
       {
-        "name": "open",
+        "name": "show",
         "effect": "edit",
         "input_schema": {
           "type": "object",
@@ -34,6 +34,16 @@
             "label": "Cartouche"
           }
         ]
+      },
+      {
+        "name": "open",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "x-solidcraft-dialog": false,
+          "x-solidcraft-icon": "icons/cartouche.svg"
+        }
       },
       {
         "name": "insert",
