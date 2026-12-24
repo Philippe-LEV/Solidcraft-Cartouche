@@ -2,7 +2,7 @@
 
 ![Aperçu du cartouche en mise en plan](preview.png)
 
-**Version :** 0.15.0  
+**Version :** 0.16.0  
 **Module :** `cartouche.wasm`
 
 Extension de mise en plan permettant d'insérer et de configurer un cartouche normalisé (en bas à droite) comprenant l'échelle, les unités, le symbole de projection, l'auteur, la date, la pagination et le titre, en français ou en anglais.
