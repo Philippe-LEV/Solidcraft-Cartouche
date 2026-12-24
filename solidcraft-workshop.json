@@ -3,7 +3,7 @@
   "id": "cartouche",
   "name": "Cartouche",
   "kind": "plugin",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "licence": "MIT",
   "min_app_version": "0.53.0",
   "summary": "Création et insertion de cartouche personnalisé pour les mises en plan SolidCraft.",
