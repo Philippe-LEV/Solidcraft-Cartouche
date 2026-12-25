@@ -1,45 +1,293 @@
-<!doctype html>
-<html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cartouche, plugin pour SolidCraft</title>
-<style>
-:root{color-scheme:light;--bg:#eef1f4;--sheet:#fff;--ink:#16222e;--soft:#526273;--line:#1f4e79;--tint:#e3ecf5}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1720;--sheet:#16212c;--ink:#e4ecf3;--soft:#9fb1c2;--line:#7fb2e0;--tint:#1d2e40}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,sans-serif;padding:24px 12px}
-main{max-width:860px;margin:auto;background:var(--sheet);border:2px solid var(--line);padding:clamp(18px,5vw,48px)}
-h1{font-size:clamp(2.2rem,8vw,3.6rem);margin:0;line-height:1.1;color:var(--line)}
-h2{margin:2.2em 0 .6em;font-size:1.35rem;border-bottom:1px solid var(--line);padding-bottom:4px}
-.lead{font-size:1.15rem;color:var(--soft);max-width:60ch}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%}
-th,td{border:1px solid var(--line);padding:5px 10px;text-align:left;white-space:nowrap}
-th{background:var(--tint)}
-caption{caption-side:bottom;text-align:left;color:var(--soft);font-size:.85rem;padding-top:6px}
-li{margin:.3em 0}
-code{background:var(--tint);padding:1px 5px}
-footer{margin-top:3em}
-footer td{white-space:normal}
-footer small{display:block;color:var(--soft)}
-</style></head><body><main>
-<h1>Cartouche</h1>
-<p class="lead">Un plugin SolidCraft qui pose le cartouche en bas à droite de vos mises en plan, en français ou en anglais.</p>
-<div class="scroll"><table><caption>Exemple simplifié (contenu fictif).</caption><thead><tr><th>Titre</th><th>Créateur</th><th>Date</th><th>Version</th></tr></thead><tbody><tr><td>Table basse</td><td>Philippe LEVEQUE</td><td>24/12/2026</td><td>A</td></tr><tr><td><small>Échelle</small> 1:5</td><td><small>Unités</small> mm</td><td><small>Projection</small> 1er dièdre</td><td><small>Page</small> 1/2</td></tr></tbody></table></div>
-<h2>Fonctions</h2><ul>
-<li>Cartouche avec titre, créateur, date, version, échelle, unités, symbole de projection et page.</li>
-<li>Pose sur une page ou sur toutes les pages.</li>
-<li>Nom de page au choix : ensemble, sous-ensemble ou pièce(s).</li>
-<li>Format adapté automatiquement à la feuille, ou choisi à la main.</li></ul>
-<h2>Installation</h2><ol>
-<li>Téléchargez le dépôt (bouton <code>Code</code>, puis <code>Download ZIP</code>) et décompressez-le.</li>
-<li>Gardez ensemble <code>plugin.json</code>, <code>cartouche.wasm</code> et le dossier <code>icons</code>.</li>
-<li>Ajoutez ce dossier depuis le gestionnaire de plugins de SolidCraft.</li></ol>
-<h2>Utilisation</h2><ol>
-<li>Ouvrez la commande <code>Cartouche</code> dans SolidCraft.</li>
-<li>Remplissez les champs. Un champ vide garde la valeur existante, un tiret <code>-</code> l’efface.</li>
-<li>Cliquez sur <code>Insérer le cartouche</code>.</li></ol>
-<h2>Options</h2>
-<div class="scroll"><table><thead><tr><th>Option</th><th>Choix</th><th>Par défaut</th></tr></thead><tbody><tr><td>Langue</td><td>Français, English</td><td>Français</td></tr><tr><td>Dimensions en</td><td>mm, cm, m, pouces</td><td>mm</td></tr><tr><td>Projection</td><td>Garder, premier ou troisième dièdre</td><td>Garder</td></tr><tr><td>Format</td><td>Automatique, 180 × 42, 130 × 30 (A4), 88 × 21 mm</td><td>Automatique</td></tr><tr><td>Toutes les pages</td><td>Oui ou non</td><td>Non</td></tr><tr><td>Page n°</td><td>Si « Toutes les pages » est décoché</td><td>1</td></tr></tbody></table></div>
-<footer><div class="scroll"><table><tbody><tr><td><small>Auteur</small>Philippe LEVEQUE</td><td><small>Année</small>2026</td><td><small>Licence</small>MIT</td><td><small>Version</small>0.15.0</td></tr></tbody></table></div>
-<p><small>© 2026 Philippe LEVEQUE. Distribué sous licence MIT.</small></p></footer>
-</main></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solidcraft-Cartouche — Plugin pour Solidcraft</title>
+    <style>
+        :root {
+            --bg-color: #f6f8fa;
+            --card-bg: #ffffff;
+            --text-color: #1f2328;
+            --text-muted: #656d76;
+            --accent-color: #0969da;
+            --accent-hover: #0550ae;
+            --border-color: #d0d7de;
+            --badge-bg: #ddf4ff;
+            --badge-text: #0969da;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #0d1117;
+                --card-bg: #161b22;
+                --text-color: #e6edf3;
+                --text-muted: #8b949e;
+                --accent-color: #2f81f7;
+                --accent-hover: #58a6ff;
+                --border-color: #30363d;
+                --badge-bg: #1f2d3d;
+                --badge-text: #58a6ff;
+            }
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            margin-bottom: 1.5rem;
+        }
+        .btn-download {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.85rem 1.75rem;
+            border-radius: 6px;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+        .btn-download:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .card h2 {
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+        .card p {
+            margin-bottom: 0.75rem;
+        }
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .stat-item {
+            background-color: var(--bg-color);
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .stat-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 0.2rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 0.65rem 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        th {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+            background-color: var(--bg-color);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        .badge {
+            display: inline-block;
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.15rem 0.5rem;
+            border-radius: 12px;
+        }
+        ul, ol {
+            padding-left: 1.5rem;
+        }
+        ul li, ol li {
+            margin-bottom: 0.5rem;
+        }
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 2.5rem;
+        }
+        footer p {
+            margin-bottom: 0.35rem;
+        }
+        footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Solidcraft-Cartouche</h1>
+            <p class="subtitle">Plugin pour <strong>Solidcraft</strong> — Gestion et insertion de cartouches de plans</p>
+            <a href="https://github.com/Philippe-LEV/Solidcraft-Cartouche/releases" class="btn-download" target="_blank" rel="noopener noreferrer">
+                Télécharger la dernière version (Releases)
+            </a>
+        </header>
+
+        <section class="card">
+            <h2>À quoi sert ce plugin ?</h2>
+            <p>
+                <strong>Solidcraft-Cartouche</strong> est un plugin pour <strong>Solidcraft</strong> conçu pour simplifier et standardiser la mise en page de vos plans et feuilles techniques. Il permet d'ajouter rapidement des cartouches propres et cohérents sans avoir à les redessiner à chaque projet.
+            </p>
+            <ul>
+                <li><strong>Insertion rapide :</strong> ajoutez un cartouche structuré directement sur votre dessin (icône <code>cartouche-inserer.svg</code>).</li>
+                <li><strong>Gestion des feuilles :</strong> organisez et adaptez vos cartouches au format de vos feuilles de plan (icône <code>cartouche-feuille.svg</code>).</li>
+                <li><strong>Léger et autonome :</strong> basé sur un module WebAssembly (<code>cartouche.wasm</code>) pour une exécution rapide et fiable.</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>Informations sur l'archive <code>cartouche.zip</code></h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-label">Archive</div>
+                    <div class="stat-value">cartouche.zip</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Taille compressée</div>
+                    <div class="stat-value">72,6 Ko <small>(74 303 o)</small></div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Taille décompressée</div>
+                    <div class="stat-value">155,5 Ko <small>(159 227 o)</small></div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Éléments</div>
+                    <div class="stat-value">6 entrées</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Contenu du paquet</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fichier / Dossier</th>
+                        <th>Type</th>
+                        <th>Taille</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>cartouche.wasm</code></td>
+                        <td><span class="badge">Module WebAssembly</span></td>
+                        <td>131 218 octets</td>
+                    </tr>
+                    <tr>
+                        <td><code>cartouche-sources.zip</code></td>
+                        <td><span class="badge">Sources</span></td>
+                        <td>19 475 octets</td>
+                    </tr>
+                    <tr>
+                        <td><code>plugin.json</code></td>
+                        <td><span class="badge">Manifeste</span></td>
+                        <td>7 274 octets</td>
+                    </tr>
+                    <tr>
+                        <td><code>icons/</code></td>
+                        <td>Dossier</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td><code>icons/cartouche-inserer.svg</code></td>
+                        <td>Icône SVG</td>
+                        <td>684 octets</td>
+                    </tr>
+                    <tr>
+                        <td><code>icons/cartouche-feuille.svg</code></td>
+                        <td>Icône SVG</td>
+                        <td>576 octets</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2>Installation rapide</h2>
+            <ol>
+                <li>Rendez-vous sur la page des <a href="https://github.com/Philippe-LEV/Solidcraft-Cartouche/releases" target="_blank" rel="noopener noreferrer">Releases GitHub</a>.</li>
+                <li>Téléchargez l'archive <code>cartouche.zip</code> de la dernière version.</li>
+                <li>Importez ou décompressez le plugin dans le répertoire dédié de <strong>Solidcraft</strong>.</li>
+            </ol>
+        </section>
+
+        <section class="card">
+            <h2>Licence</h2>
+            <p>
+                Ce plugin est distribué sous <strong>licence MIT</strong>.
+            </p>
+            <p>
+                © 2026 <strong>Philippe LEVEQUE</strong> — Développé avec l'aide de Claude AI.
+            </p>
+        </section>
+
+        <footer>
+            <p>Dépôt GitHub : <a href="https://github.com/Philippe-LEV/Solidcraft-Cartouche" target="_blank" rel="noopener noreferrer">Philippe-LEV/Solidcraft-Cartouche</a></p>
+            <p>© 2026 Philippe LEVEQUE · Licence MIT · Réalisé avec l'aide de Claude AI</p>
+        </footer>
+    </div>
+</body>
+</html>
